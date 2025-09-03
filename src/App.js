@@ -1,23 +1,25 @@
-import logo from './logo.svg';
-import './App.css';
+import React, { useState } from "react";
+import "./App.css";
+import SearchBar from "./components/SearchBar";
+import BookList from "./components/BookList";
 
 function App() {
+  const [books, setBooks] = useState([]);
+
+  // Function to fetch books
+  const fetchBooks = async (title) => {
+    const response = await fetch(
+      `https://openlibrary.org/search.json?title=${title}`
+    );
+    const data = await response.json();
+    setBooks(data.docs);
+  };
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div className="app">
+      <h1>📚 Book Finder</h1>
+      <SearchBar onSearch={fetchBooks} />
+      <BookList books={books} />
     </div>
   );
 }
